@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T16:17:15.802231+00:00",
+  "generated_at": "2026-12-05T16:32:37.878635+00:00",
   "kind": "proximity",
   "layers": [
     {
-      "as_of": "2026-12-05T16:00:00+00:00",
+      "as_of": "2026-12-05T16:15:00+00:00",
       "assumptions": [
         "TAHMİN DEĞİLDİR: bir sonraki bar bu fiyatta KAPANIRSA modelin kendi kodu bu sinyali üretir. Olasılık ölçülmez.",
         "Hipotetik bar: open = son kapanış, close = aday fiyat, high/low = gövdenin uçları (fitil yok), volume = son 20 barın medyanı.",
@@ -18,7 +18,7 @@
         "range_pct": 5.0,
         "step_pct": 0.05
       },
-      "hypothetical_bar_at": "2026-12-05T16:15:00+00:00",
+      "hypothetical_bar_at": "2026-12-05T16:30:00+00:00",
       "layer": "scalp",
       "models": [
         {
@@ -119,6 +119,7 @@
             "DOGE-USDT-SWAP",
             "ETH-USDT-SWAP",
             "ETHFI-USDT-SWAP",
+            "LINK-USDT-SWAP",
             "NEAR-USDT-SWAP",
             "PENGU-USDT-SWAP",
             "SOL-USDT-SWAP",
@@ -150,53 +151,7 @@
             "XRP-USDT-SWAP"
           ],
           "selection": null,
-          "triggers": [
-            {
-              "arm": "vwap_revert",
-              "atr": 0.12085714285714293,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.7756595744680851,
-              "distance_pct": 1.3500000000000008,
-              "gates": [
-                {
-                  "name": "house_gates",
-                  "passed": false
-                }
-              ],
-              "gates_passed": false,
-              "last_close": 6.944,
-              "measurements": [
-                {
-                  "name": "min_stop_pct",
-                  "threshold": 1.0,
-                  "unit": "%",
-                  "value": 3.8129710722234753
-                },
-                {
-                  "name": "min_reward_risk",
-                  "threshold": 1.5,
-                  "unit": "R",
-                  "value": 1.002482396372306
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş: gün-çapalı VWAP=7.30676 (66 bar), sapma=0.181346; önceki bar -2.00σ ile bandın dışında kapandı, bu bar -1.48σ ile VWAP'e döndü (yön long, ATR=0.107339)",
-              "reward_risk": 1.002482396372306,
-              "stop_distance_pct": 3.8129710722234753,
-              "stop_price": 6.769396857142857,
-              "symbol": "LINK-USDT-SWAP",
-              "target_price": 7.306757286831091,
-              "trigger_price": 7.037744
-            }
-          ]
+          "triggers": []
         },
         {
           "model": "vwap_clone",
@@ -205,10 +160,12 @@
             "max_positions": 5,
             "max_short_positions": 3,
             "open_keys": [
-              "ETH-USDT-SWAP|long"
+              "BTC-USDT-SWAP|long",
+              "ETH-USDT-SWAP|long",
+              "SOL-USDT-SWAP|long"
             ],
-            "open_long": 1,
-            "open_positions": 1,
+            "open_long": 3,
+            "open_positions": 3,
             "open_short": 0,
             "quota_full": false
           },
@@ -230,11 +187,11 @@
           "triggers": [
             {
               "arm": "vwap_revert_src",
-              "atr": 0.0019785714285714268,
+              "atr": 0.053071428571428624,
               "conditions": [],
               "direction": "long",
-              "distance_atr": 0.029314079422376946,
-              "distance_pct": 0.04999999999999019,
+              "distance_atr": 0.02413728129205248,
+              "distance_pct": 0.04999999999998609,
               "gates": [
                 {
                   "name": "atr_ceiling",
@@ -242,13 +199,13 @@
                 }
               ],
               "gates_passed": true,
-              "last_close": 0.116,
+              "last_close": 2.562,
               "measurements": [
                 {
                   "name": "stop_atr_multiple",
                   "threshold": 8.0,
                   "unit": "xATR",
-                  "value": 0.7258524170758961
+                  "value": 1.372994580986758
                 }
               ],
               "position_state": {
@@ -259,21 +216,21 @@
                 "quota_full": false
               },
               "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.130334 (300 bar), σ=0.00162162; bu bar -8.82σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 1.5×0.5σ (0.114842), hedef VWAP mesafesinin %100'i (0.130334); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band0_tp2 | combo_r=-0.1329 | combo_n=90 | pick=exploit",
-              "reward_risk": 11.737861277538991,
-              "stop_distance_pct": 1.0479394539039806,
-              "stop_price": 0.11484178242858811,
-              "symbol": "ADA-USDT-SWAP",
-              "target_price": 0.13033379313653803,
-              "trigger_price": 0.116058
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=3.11624 (300 bar), σ=0.0521958; bu bar -10.60σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (2.49804), hedef VWAP mesafesinin %100'i (3.11624); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp2 | combo_r=0.182 | combo_n=133 | pick=exploit",
+              "reward_risk": 8.475146741027807,
+              "stop_distance_pct": 2.545362781510584,
+              "stop_price": 2.498036199440467,
+              "symbol": "NEAR-USDT-SWAP",
+              "target_price": 3.116240258831129,
+              "trigger_price": 2.5632809999999995
             },
             {
               "arm": "vwap_revert_src",
-              "atr": 28.066428571428577,
+              "atr": 0.010221428571428572,
               "conditions": [],
               "direction": "long",
-              "distance_atr": 0.022956964344789946,
-              "distance_pct": 0.049999999999990656,
+              "distance_atr": 0.03475541579314363,
+              "distance_pct": 0.04999999999998848,
               "gates": [
                 {
                   "name": "atr_ceiling",
@@ -281,13 +238,130 @@
                 }
               ],
               "gates_passed": true,
-              "last_close": 1288.64,
+              "last_close": 0.7105,
               "measurements": [
                 {
                   "name": "stop_atr_multiple",
                   "threshold": 8.0,
                   "unit": "xATR",
-                  "value": 1.5114461684428513
+                  "value": 0.9387070481402182
+                }
+              ],
+              "position_state": {
+                "blocked": false,
+                "direction_quota_full": false,
+                "duplicate_position": false,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.805747 (300 bar), σ=0.0086331; bu bar -11.01σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2×0.5σ (0.702222), hedef VWAP mesafesinin %75'i (0.782024); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band1_tp1 | combo_r=-0.01833 | combo_n=172 | pick=exploit",
+              "reward_risk": 8.243743659040934,
+              "stop_distance_pct": 1.214467267824375,
+              "stop_price": 0.7022221456671388,
+              "symbol": "XRP-USDT-SWAP",
+              "target_price": 0.7820243491018627,
+              "trigger_price": 0.7108552499999999
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 0.006271428571428567,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.028247152619583507,
+              "distance_pct": 0.04999999999998851,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 0.3543,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 0.987941944633337
+                }
+              ],
+              "position_state": {
+                "blocked": false,
+                "direction_quota_full": false,
+                "duplicate_position": false,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.412846 (300 bar), σ=0.00437388; bu bar -13.36σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (0.34901), hedef VWAP mesafesinin %75'i (0.398254); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=0.01392 | combo_n=358 | pick=exploit",
+              "reward_risk": 8.00692518274075,
+              "stop_distance_pct": 1.542370749137117,
+              "stop_price": 0.34900979812602506,
+              "symbol": "ETHFI-USDT-SWAP",
+              "target_price": 0.39825382740263443,
+              "trigger_price": 0.35447714999999996
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 0.10578571428571434,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.032877785280210625,
+              "distance_pct": 0.04999999999999175,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 6.956,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 1.3951897120783598
+                }
+              ],
+              "position_state": {
+                "blocked": false,
+                "direction_quota_full": false,
+                "duplicate_position": false,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=8.0144 (300 bar), σ=0.104797; bu bar -10.08σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (6.82848), hedef VWAP mesafesinin %75'i (7.75067); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=0.13 | combo_n=119 | pick=exploit",
+              "reward_risk": 6.03982562582445,
+              "stop_distance_pct": 1.8822698467094994,
+              "stop_price": 6.8284818441176185,
+              "symbol": "LINK-USDT-SWAP",
+              "target_price": 7.750671939182901,
+              "trigger_price": 6.959478
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 0.8807142857142861,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.030793187347927863,
+              "distance_pct": 0.04999999999999351,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 54.24,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 1.1490747132938535
                 }
               ],
               "position_state": {
@@ -298,255 +372,21 @@
                 "quota_full": false
               },
               "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=1502.81 (300 bar), σ=27.6944; bu bar -7.72σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (1254.67), hedef VWAP mesafesinin %50'i (1396.05); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp0 | combo_r=-0.9171 | combo_n=21 | pick=explore",
-              "reward_risk": 3.08399619267972,
-              "stop_distance_pct": 2.6850541134693118,
-              "stop_price": 1254.6663383315251,
-              "symbol": "ETH-USDT-SWAP",
-              "target_price": 1396.0460436638327,
-              "trigger_price": 1289.28432
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 0.0008778571428571426,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.023944670463787832,
-              "distance_pct": 0.049999999999991905,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 0.04204,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 0.6876727027786994
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.0508021 (300 bar), σ=0.000673986; bu bar -12.98σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 1.5×0.5σ (0.0415555), hedef VWAP mesafesinin %100'i (0.0508021); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band0_tp2 | combo_r=-0.2182 | combo_n=128 | pick=exploit",
-              "reward_risk": 17.292381377136056,
-              "stop_distance_pct": 1.2018004756201561,
-              "stop_price": 0.04155553046158931,
-              "symbol": "DOGE-USDT-SWAP",
-              "target_price": 0.050802137880350096,
-              "trigger_price": 0.04206102
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 0.12085714285714293,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.0287281323877025,
-              "distance_pct": 0.049999999999992446,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 6.944,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 1.4372383922316323
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=8.01955 (300 bar), σ=0.116003; bu bar -9.25σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (6.80247), hedef VWAP mesafesinin %75'i (7.75153); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=0.13 | combo_n=119 | pick=exploit",
-              "reward_risk": 5.5450641248140045,
-              "stop_distance_pct": 2.0871507407424073,
-              "stop_price": 6.802467786689128,
-              "symbol": "LINK-USDT-SWAP",
-              "target_price": 7.751529661176989,
-              "trigger_price": 6.947471999999999
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 0.06000000000000005,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.021424999999997123,
-              "distance_pct": 0.04999999999999332,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 2.571,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 1.3039829538222216
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=3.11745 (300 bar), σ=0.0532983; bu bar -10.24σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (2.50566), hedef VWAP mesafesinin %100'i (3.11745); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp2 | combo_r=0.182 | combo_n=133 | pick=exploit",
-              "reward_risk": 8.182817842939352,
-              "stop_distance_pct": 2.5900260380345075,
-              "stop_price": 2.505662635777414,
-              "symbol": "NEAR-USDT-SWAP",
-              "target_price": 3.1174482621083035,
-              "trigger_price": 2.5722855
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 0.007042857142857141,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.025252535496954488,
-              "distance_pct": 0.04999999999999421,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 0.3557,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 0.7517378218680011
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.413053 (300 bar), σ=0.00453072; bu bar -12.63σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2×0.5σ (0.351347), hedef VWAP mesafesinin %75'i (0.39876); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band1_tp1 | combo_r=-0.02213 | combo_n=41 | pick=explore",
-              "reward_risk": 9.464663082787055,
-              "stop_distance_pct": 1.2731098038455142,
-              "stop_price": 0.35134713420193536,
-              "symbol": "ETHFI-USDT-SWAP",
-              "target_price": 0.3987595485525424,
-              "trigger_price": 0.35587785
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 0.011199999999999996,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.03169196428571117,
-              "distance_pct": 0.049999999999995076,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 0.7099,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 0.9304490518734961
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.806178 (300 bar), σ=0.00908882; bu bar -10.57σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2×0.5σ (0.701166), hedef VWAP mesafesinin %75'i (0.782197); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band1_tp1 | combo_r=-0.01833 | combo_n=172 | pick=exploit",
-              "reward_risk": 7.915439880265414,
-              "stop_distance_pct": 1.279656325888002,
-              "stop_price": 0.7011661276023923,
-              "symbol": "XRP-USDT-SWAP",
-              "target_price": 0.7821969772706732,
-              "trigger_price": 0.7102549499999999
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 0.9800000000000004,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.02763265306122243,
-              "distance_pct": 0.049999999999996304,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 54.16,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 1.1825075405191243
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=62.7621 (300 bar), σ=0.790393; bu bar -10.86σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (53.1991), hedef VWAP mesafesinin %75'i (60.6183); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=-0.07678 | combo_n=453 | pick=exploit",
-              "reward_risk": 6.509407033959967,
-              "stop_distance_pct": 1.8232977442033682,
-              "stop_price": 53.19908819271032,
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=62.722 (300 bar), σ=0.729309; bu bar -11.61σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (53.3555), hedef VWAP mesafesinin %75'i (60.6083); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=-0.07678 | combo_n=453 | pick=exploit",
+              "reward_risk": 6.9557854960064995,
+              "stop_distance_pct": 1.6799057710820668,
+              "stop_price": 53.35548351931997,
               "symbol": "SOL-USDT-SWAP",
-              "target_price": 60.61832081986622,
-              "trigger_price": 54.187079999999995
+              "target_price": 60.608267809944564,
+              "trigger_price": 54.26712
             },
             {
               "arm": "vwap_revert_src",
-              "atr": 7.191428571428568,
+              "atr": 6.451428571428571,
               "conditions": [],
               "direction": "long",
-              "distance_atr": 0.0286466030989262,
-              "distance_pct": 0.049999999999998074,
+              "distance_atr": 0.03198593888396403,
+              "distance_pct": 0.04999999999999361,
               "gates": [
                 {
                   "name": "atr_ceiling",
@@ -554,13 +394,13 @@
                 }
               ],
               "gates_passed": true,
-              "last_close": 412.02,
+              "last_close": 412.71,
               "measurements": [
                 {
                   "name": "stop_atr_multiple",
                   "threshold": 8.0,
                   "unit": "xATR",
-                  "value": 1.052261933356776
+                  "value": 1.0311344336377386
                 }
               ],
               "position_state": {
@@ -571,21 +411,21 @@
                 "quota_full": false
               },
               "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=474.914 (300 bar), σ=5.18711; bu bar -12.10σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (405.742), hedef VWAP mesafesinin %75'i (459.242); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=-0.1915 | combo_n=131 | pick=exploit",
-              "reward_risk": 7.251249113715933,
-              "stop_distance_pct": 1.572896494771589,
-              "stop_price": 405.7421215381732,
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=474.664 (300 bar), σ=4.67348; bu bar -13.23σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (407.075), hedef VWAP mesafesinin %75'i (459.227); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=-0.1915 | combo_n=131 | pick=exploit",
+              "reward_risk": 7.927436031769386,
+              "stop_distance_pct": 1.4147767597963519,
+              "stop_price": 407.07451037206175,
               "symbol": "BNB-USDT-SWAP",
-              "target_price": 459.2423004622544,
-              "trigger_price": 412.22601
+              "target_price": 459.2272045955157,
+              "trigger_price": 412.91635499999995
             },
             {
               "arm": "vwap_revert_src",
-              "atr": 6.485714285714288e-05,
+              "atr": 795.0928571428568,
               "conditions": [],
               "direction": "long",
-              "distance_atr": 0.02456938325991174,
-              "distance_pct": 0.04999999999999971,
+              "distance_atr": 0.02668034281709904,
+              "distance_pct": 0.049999999999995694,
               "gates": [
                 {
                   "name": "atr_ceiling",
@@ -593,108 +433,225 @@
                 }
               ],
               "gates_passed": true,
-              "last_close": 0.003187,
+              "last_close": 42426.7,
               "measurements": [
                 {
                   "name": "stop_atr_multiple",
                   "threshold": 8.0,
                   "unit": "xATR",
-                  "value": 1.3025520756719098
+                  "value": 1.0227357738835687
                 }
               ],
               "position_state": {
-                "blocked": false,
+                "blocked": true,
                 "direction_quota_full": false,
-                "duplicate_position": false,
+                "duplicate_position": true,
                 "opposite_position": false,
                 "quota_full": false
               },
               "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.00378738 (300 bar), σ=5.57934e-05; bu bar -10.74σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (0.00311885), hedef VWAP mesafesinin %50'i (0.00348799); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp0 | combo_r=0.07948 | combo_n=58 | pick=exploit",
-              "reward_risk": 4.292915807313364,
-              "stop_distance_pct": 2.187226278687211,
-              "stop_price": 0.003118851745047488,
-              "symbol": "PENGU-USDT-SWAP",
-              "target_price": 0.0034879889822654153,
-              "trigger_price": 0.0031885935
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 0.09049999999999983,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.028364640883977797,
-              "distance_pct": 0.04999999999999972,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 5.134,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 1.2238447015061364
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=5.80875 (300 bar), σ=0.0734703; bu bar -9.16σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (5.04473), hedef VWAP mesafesinin %75'i (5.6407); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=0.1867 | combo_n=97 | pick=exploit",
-              "reward_risk": 5.489420162171596,
-              "stop_distance_pct": 1.7879240808768009,
-              "stop_price": 5.044729081676629,
-              "symbol": "AVAX-USDT-SWAP",
-              "target_price": 5.640703920496182,
-              "trigger_price": 5.136567
-            },
-            {
-              "arm": "vwap_revert_src",
-              "atr": 857.8214285714286,
-              "conditions": [],
-              "direction": "long",
-              "distance_atr": 0.02464475623464878,
-              "distance_pct": 0.05000000000000245,
-              "gates": [
-                {
-                  "name": "atr_ceiling",
-                  "passed": true
-                }
-              ],
-              "gates_passed": true,
-              "last_close": 42281.6,
-              "measurements": [
-                {
-                  "name": "stop_atr_multiple",
-                  "threshold": 8.0,
-                  "unit": "xATR",
-                  "value": 1.0205887964436293
-                }
-              ],
-              "position_state": {
-                "blocked": false,
-                "direction_quota_full": false,
-                "duplicate_position": false,
-                "opposite_position": false,
-                "quota_full": false
-              },
-              "price_direction": "up",
-              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=50059.6 (300 bar), σ=616.66; bu bar -12.59σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (41531.9), hedef VWAP mesafesinin %75'i (48120.4); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp1 | combo_r=-0.3233 | combo_n=403 | pick=exploit",
-              "reward_risk": 7.547331621731557,
-              "stop_distance_pct": 1.8221621530520884,
-              "stop_price": 41531.916267438675,
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=50030.3 (300 bar), σ=580.208; bu bar -13.08σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (41722.7), hedef VWAP mesafesinin %100'i (50030.3); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp2 | combo_r=-0.8648 | combo_n=26 | pick=explore",
+              "reward_risk": 10.454727945517982,
+              "stop_distance_pct": 1.7085867868463551,
+              "stop_price": 41722.653911209905,
               "symbol": "BTC-USDT-SWAP",
-              "target_price": 48120.40916940653,
-              "trigger_price": 42302.7408
+              "target_price": 50030.30347246944,
+              "trigger_price": 42447.913349999995
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 0.0017642857142857124,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.03301619433198146,
+              "distance_pct": 0.0499999999999964,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 0.1165,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 0.7540687055821269
+                }
+              ],
+              "position_state": {
+                "blocked": false,
+                "direction_quota_full": false,
+                "duplicate_position": false,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.130261 (300 bar), σ=0.00156259; bu bar -8.78σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 1.5×0.5σ (0.115386), hedef VWAP mesafesinin %100'i (0.130261); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band0_tp2 | combo_r=-0.1329 | combo_n=90 | pick=exploit",
+              "reward_risk": 11.6925283931993,
+              "stop_distance_pct": 1.0054577501704258,
+              "stop_price": 0.11538630604191198,
+              "symbol": "ADA-USDT-SWAP",
+              "target_price": 0.13026123800518255,
+              "trigger_price": 0.11655825
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 0.0783571428571427,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.03274749316317039,
+              "distance_pct": 0.049999999999997005,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 5.132,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 0.9510587749930645
+                }
+              ],
+              "position_state": {
+                "blocked": false,
+                "direction_quota_full": false,
+                "duplicate_position": false,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=5.80621 (300 bar), σ=0.0660691; bu bar -10.18σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2×0.5σ (5.0685), hedef VWAP mesafesinin %50'i (5.47039); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band1_tp0 | combo_r=-0.1012 | combo_n=103 | pick=explore",
+              "reward_risk": 5.0828919028758595,
+              "stop_distance_pct": 1.2867514418938828,
+              "stop_price": 5.0684968979600065,
+              "symbol": "AVAX-USDT-SWAP",
+              "target_price": 5.470388103789359,
+              "trigger_price": 5.1345659999999995
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 0.0007699999999999999,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.02734415584415454,
+              "distance_pct": 0.0499999999999976,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 0.04211,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 0.7217974668077621
+                }
+              ],
+              "position_state": {
+                "blocked": false,
+                "direction_quota_full": false,
+                "duplicate_position": false,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.0507392 (300 bar), σ=0.000653815; bu bar -13.18σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 1.5×0.5σ (0.0416407), hedef VWAP mesafesinin %100'i (0.0507392); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band0_tp2 | combo_r=-0.2182 | combo_n=128 | pick=exploit",
+              "reward_risk": 17.554792096433758,
+              "stop_distance_pct": 1.1638946625118929,
+              "stop_price": 0.04164069389959505,
+              "symbol": "DOGE-USDT-SWAP",
+              "target_price": 0.050739242169787376,
+              "trigger_price": 0.042131055
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 5.607142857142861e-05,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.028463694267515476,
+              "distance_pct": 0.04999999999999924,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 0.003192,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 1.3214742972440068
+                }
+              ],
+              "position_state": {
+                "blocked": false,
+                "direction_quota_full": false,
+                "duplicate_position": false,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=0.0037842 (300 bar), σ=5.13937e-05; bu bar -11.50σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (0.00312935), hedef VWAP mesafesinin %50'i (0.0034889); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp0 | combo_r=0.07948 | combo_n=58 | pick=exploit",
+              "reward_risk": 4.596706504648502,
+              "stop_distance_pct": 2.011592934304158,
+              "stop_price": 0.0031293538485137797,
+              "symbol": "PENGU-USDT-SWAP",
+              "target_price": 0.003488898315609323,
+              "trigger_price": 0.003193596
+            },
+            {
+              "arm": "vwap_revert_src",
+              "atr": 23.940000000000005,
+              "conditions": [],
+              "direction": "long",
+              "distance_atr": 0.02687385129490516,
+              "distance_pct": 0.05000000000000231,
+              "gates": [
+                {
+                  "name": "atr_ceiling",
+                  "passed": true
+                }
+              ],
+              "gates_passed": true,
+              "last_close": 1286.72,
+              "measurements": [
+                {
+                  "name": "stop_atr_multiple",
+                  "threshold": 8.0,
+                  "unit": "xATR",
+                  "value": 1.3482432538235691
+                }
+              ],
+              "position_state": {
+                "blocked": true,
+                "direction_quota_full": false,
+                "duplicate_position": true,
+                "opposite_position": false,
+                "quota_full": false
+              },
+              "price_direction": "up",
+              "reason": "VWAP sapma-dönüş (kaynak kuralları): kümülatif VWAP=1501.72 (300 bar), σ=22.6099; bu bar -9.49σ ile bandın dışında kapandı ve kapanış long yönünde döndü; stop 2.5×0.5σ (1259.1), hedef VWAP mesafesinin %100'i (1501.72); yönetim: breakeven 1R, kısmi %50 @ 1.5R, takip geri verme %50 | arm=vwap_revert_src | combo=band2_tp2 | combo_r=-0.2659 | combo_n=459 | pick=exploit",
+              "reward_risk": 7.58462137918871,
+              "stop_distance_pct": 2.1953701767005165,
+              "stop_price": 1259.1009687287903,
+              "symbol": "ETH-USDT-SWAP",
+              "target_price": 1501.7228970626136,
+              "trigger_price": 1287.36336
             }
           ]
         }
